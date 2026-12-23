@@ -3,7 +3,10 @@
 import json, re, html, datetime, os
 DOMAIN='https://forestbathingguides.ch'
 NRC='https://catherinepeloquin.com/nature-reset-club/'
-MAIL='forestbathingswitzerland@gmail.com'
+# Contact address, reversed base64 so it is never readable in this public repo or on the site
+import base64
+MAILCODE='==QbvNmLslWYtdGQk5WYsJXZ6RXa3N3ZulGa0FmY0NXZy9mZ'
+MAIL=base64.b64decode(MAILCODE[::-1]).decode()
 CAL='https://calendly.com/cat-quin-ch/15'
 LINKEDIN='https://www.linkedin.com/company/forestbathingswitzerland/'
 GA='G-YPDB066MPB'; CLARITY='yktsoicgjc'
@@ -74,7 +77,7 @@ def footer(L):
       </div>
       <div><h4>{p['h_explore']}</h4><ul>{nav}</ul></div>
       <div><h4>{p['h_contact']}</h4><ul>
-        <li><a href="mailto:{MAIL}">{p['email_label']}</a></li>
+        <li><a href="#email">{p['email_label']}</a></li>
         <li><a href="{NRC}">{p['join']}</a></li>
         <li><a href="{CAL}">{p['call']}</a></li>
         <li><a href="{LINKEDIN}">LinkedIn</a></li>
@@ -113,7 +116,7 @@ def schema(L,body):
     faq={"@type":"FAQPage","@id":url+"#faq","inLanguage":p['lang'],"mainEntity":faq_from(body)}
     return json.dumps({"@context":"https://schema.org","@graph":[org,site,page,faq]},ensure_ascii=False,indent=1)
 
-TRACK='''document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a||typeof gtag!=='function')return;var h=a.getAttribute('href')||'';var n=h.indexOf('nature-reset-club')>-1?'join_event_click':h.indexOf('mailto:')===0?'email_click':h.indexOf('calendly.com')>-1?'call_booking_click':null;if(n)gtag('event',n,{link_url:h.split('?')[0],page_language:document.documentElement.lang});});'''
+TRACK='''document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a||typeof gtag!=='function')return;var h=a.getAttribute('href')||'';var n=h.indexOf('nature-reset-club')>-1?'join_event_click':h.indexOf('#email')===0?'email_click':h.indexOf('calendly.com')>-1?'call_booking_click':null;if(n)gtag('event',n,{link_url:h.split('?')[0],page_language:document.documentElement.lang});});'''
 
 def head(L,body):
     p=PAGES[L]; url=DOMAIN+p['path']; e=html.escape
@@ -178,15 +181,15 @@ open('site/sitemap.xml','w').write(f'''<?xml version="1.0" encoding="UTF-8"?>
 open('site/.htaccess','w').write(open('src/htaccess.txt').read())
 
 # Checks: catch the mistakes that have bitten this site before
-USER,DOM=MAIL.split('@')
-EMAILJS="<script>(function(){var u='%s',d='%s';document.querySelectorAll('a[href^=\"#email\"]').forEach(function(a){a.setAttribute('href','mailto:'+u+'@'+d+a.getAttribute('href').slice(6));});})();</script>"%(USER,DOM)
+# The address is decoded only when a person clicks (isTrusted), so page-rendering scrapers find nothing
+EMAILJS="<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^=\"#email\"]');if(!a)return;e.preventDefault();if(!e.isTrusted)return;location.href='mai'+'lto:'+atob('%s'.split('').reverse().join(''))+a.getAttribute('href').slice(6);});</script>"%MAILCODE
 for L in ('en','de'):
     f=PAGES[L]['out']; out=open(f).read()
-    out=out.replace('mailto:'+MAIL,'#email').replace('</body>',EMAILJS+'\n</body>',1)
+    out=out.replace('</body>',EMAILJS+'\n</body>',1)
     open(f,'w').write(out)
 for L in ('en','de'):
     out=open(PAGES[L]['out']).read()
-    assert MAIL not in out, L+': email address visible in HTML'
+    assert MAIL not in out and MAIL.split('@')[0] not in out.replace('company/'+MAIL.split('@')[0],'') and 'mailto:' not in out, L+': email address visible in HTML'
 
     assert out.count('<h1')==1, L+': exactly one H1'
     assert '—' not in re.sub(r'<script.*?</script>|<style>.*?</style>','',out,flags=re.S), L+': em dash in copy'
