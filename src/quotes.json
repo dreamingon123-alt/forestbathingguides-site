@@ -1,16 +1,25 @@
 {
- "_note": "Single list of nature quotes. Same quotes run on forestbathingguides.ch EN and DE and on the Nature Reset Club page. Text verbatim. Removed 2026-10-31: Teacher, Retiree (love, joy, peace), Digital Publisher, VP Innovation. The IT Director, Zurich quote is the photo band, not in this grid. Towns for Retiree, Entrepreneur and Marketing Director confirmed by Cat as local participants, 2026-10-31.",
+ "_note": "Single list of nature quotes for forestbathingguides.ch EN and DE and the Nature Reset page. All three or none. Titles and towns as given by Cat on 2026-12-24; a town or title is added only when Cat confirms it for that person. The IT Director, Zurich quote is the photo band here and the lead quote on the Nature Reset page, so it is not in this list. 'wide' spans two columns on desktop. Full bank, including unused quotes: skill testimonial-bank.",
  "quotes": [
   {
    "text": "A place where you reconnect with nature and the people around you. I wanted to get out of my head, and it worked. I feel my heart again.",
-   "en": "Entrepreneur, Cham",
-   "de": "Entrepreneur, Cham",
-   "added": "2026-10-31"
+   "en": "Founder, Cham",
+   "de": "Founder, Cham"
   },
   {
    "text": "I keep coming back because the forest bathing always reveals something new to me every time. It also brings me to a deep sense of calm that lasts me for days.",
-   "en": "Retiree, Walchwil",
-   "de": "Rentnerin, Walchwil"
+   "en": "Retiree, Basel",
+   "de": "Rentnerin, Basel"
+  },
+  {
+   "text": "I took one of the nature practices you shared with our team home to my children. It was powerful to see how nature connected the team and how I rediscovered this connection with my family.",
+   "en": "Human Resources Business Partner, Basel",
+   "de": "Human Resources Business Partner, Basel"
+  },
+  {
+   "text": "I added the practice of the senses to my morning routine and it makes a difference. I am feeling more awake and more grounded.",
+   "en": "Corporate Trainer, Zurich",
+   "de": "Corporate Trainer, Zürich"
   },
   {
    "text": "The time in nature brought me back to my roots. It helped me understand how much I miss that.",
@@ -18,9 +27,9 @@
    "de": "Marketing Director, Lausanne"
   },
   {
-   "text": "I feel recharged, rejuvenated and energized! Forest bathing connected me with nature in a way I didn’t expect.",
-   "en": "Entrepreneur, Baar",
-   "de": "Unternehmerin, Baar"
+   "text": "Great experience! It was an intense experience, amazing, relaxing, surprising. Do not miss!",
+   "en": "Tour Operator, London",
+   "de": "Tour Operator, London"
   },
   {
    "text": "We experienced new things and new way of seeing nature: how you can play in it. You showed us how to listen to it and dig in the details of nature.",
@@ -29,8 +38,24 @@
   },
   {
    "text": "Feeling nature through forest bathing felt so calming, reconnecting and energizing at the same time. Really can recommend it as a way to recharge in our busy daily lives.",
-   "en": "Marketing Director, Zurich",
-   "de": "Marketing Director, Zürich"
+   "en": "Marketing Director, Lucerne",
+   "de": "Marketing Director, Luzern"
+  },
+  {
+   "text": "During the forest bathing I experienced protection and a feeling of warmth and security.",
+   "en": "Digital Publisher",
+   "de": "Digital Publisher"
+  },
+  {
+   "text": "Forest bathing was a deep experience, I received a feeling of love, joy and peace from nature and from the group.",
+   "en": "Retiree",
+   "de": "Rentnerin"
+  },
+  {
+   "text": "It was a multi-sensorial experience with the space. If it was faster we would not see all of this. I enjoyed the camera experience, which showed the creativity of your partner who guides you. You rely on the senses.",
+   "en": "VP Innovation, Walchwil",
+   "de": "VP Innovation, Walchwil",
+   "wide": true
   }
  ]
 }

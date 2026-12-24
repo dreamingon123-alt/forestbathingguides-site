@@ -70,7 +70,6 @@ Not automated (needs Cat): new testimonials, new photos, offer or positioning ch
 
 ## 5. Open items
 
-- Nature Reset Club page (catherinepeloquin.com) still needs the 31 Oct quote set (see `src/quotes.json`).
 - Mark the three GA4 click events as key events once they appear.
 - `www.forestbathingguides.ch` does not resolve: add a `www` DNS entry in Hostpoint pointing to the same site.
 - After 30 Nov 2026: retire the WordPress fallback; keep the 2 Oct 2026 full backup (Cat's Mac, `03_Live site backup/backups/2026-10-02-1324/`) in Drive Archive.
@@ -85,3 +84,4 @@ Not automated (needs Cat): new testimonials, new photos, offer or positioning ch
 - 2026-12-23: FAQ "Do you train trainers" answer replaced with Cat's wording (EN), German kept in step: facilitators, coaches and L&D professionals are not allowed to reuse any of the experience professionally. The "welcome as a participant" line is gone. Method-section bullet unchanged.
 - 2026-12-23: Email protection: the contact address is stored encoded (build.py MAILCODE), never appears in the repo files or page source, and is decoded only on a real click. In src/ write contact links as `#email` or `#email?subject=...`. Security headers added: X-Frame-Options, Content-Security-Policy (framing, objects, base, forms), Permissions-Policy.
 - 2026-12-23: Membership ended (Cat). "Join once or become a member" is now "Pay per event" (EN) / "Bezahlung pro Anlass" (DE). Visible name is "Nature Reset"; the link and URL stay /nature-reset-club/.
+- 2026-12-24: Testimonials updated on all three pages with Cat's list: 11 grid quotes plus the IT Director band. Added HR Business Partner, Corporate Trainer and Tour Operator (from the 2019-20 website copy); VP Innovation, Digital Publisher and second Retiree back in; second Entrepreneur ("recharged") out. Titles and towns are Cat's, given that day. Replaces the towns assigned on 31 Oct.

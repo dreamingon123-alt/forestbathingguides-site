@@ -121,3 +121,4 @@ body.material #header-outer,body #header-outer{display:none!important}
 #fbs-root h1,#fbs-root h2{font-weight:900}
 #fbs-root h3,#fbs-root .stat .n,#fbs-root .brand{font-weight:700}
 #fbs-root p,#fbs-root li{font-weight:400}
+@media(min-width:861px){#fbs-root .qwide{grid-column:span 2}}

@@ -62,7 +62,7 @@ footer.site summary{cursor:pointer;color:#cfcfbf}
 quotes=json.load(open('src/quotes.json'))['quotes']
 
 def tile(q,L):
-    return ('<div style="background:#ffffff;border-radius:6px;padding:22px 20px"><p style="font-size:15.5px;margin-bottom:10px">&ldquo;'
+    return ('<div'+(' class="qwide"' if q.get('wide') else '')+' style="background:#ffffff;border-radius:6px;padding:22px 20px"><p style="font-size:15.5px;margin-bottom:10px">&ldquo;'
             +html.escape(q['text'],quote=False)+'&rdquo;</p><p class="cite" style="color:#017d61;font-weight:500">'+html.escape(q[L])+'</p></div>')
 
 def footer(L):
